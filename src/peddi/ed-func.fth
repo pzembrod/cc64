@@ -451,6 +451,18 @@
 
 \   loadtext                   17apr20pz
 
+| 15 constant 15
+
+| : 15bus!  ( adr count dev -- )  15 busout bustype busoff cr ;
+| : (bus@.  ( -- )  BEGIN bus@ con! i/o-status? UNTIL busoff ;
+| : 15bus@.  ( dev -- )  15 busin  (bus@. ;
+| : 15bus@check.  ( dev -- flag )
+     15 busin bus@ dup ascii 0 = IF drop busoff false exit THEN
+     con! (bus@. true ;
+| : i/o-error?  ( -- flag )
+     i/o-status? IF true exit THEN
+     dev 15bus@check. ;
+
 | : (loadtext  ( -- )
      #cr  ]text 1-  dup text( !
      dup 1- )text !  c!
@@ -465,7 +477,7 @@
      dev 2 busopen   dev 8 - (drv !
      filename count bustype
      " ,s,r"  count bustype busoff
-     page  i/o-status?
+     page  i/o-error?
         IF dev 2 busclose
         changed? off  .screen
         exit THEN
