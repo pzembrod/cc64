@@ -410,7 +410,7 @@ runtime/%.o runtime/%.h runtime/%.i: src/runtime/*
 	test -d tmp || mkdir tmp
 	acme -f cbm -l tmp/$*.sym -o runtime/$*.o \
 	  -I src/runtime src/runtime/$*.a
-	awk -f src/runtime/generate_runtime_h.awk -F '$$' \
+	gawk -f src/runtime/generate_runtime_h.awk -F '$$' \
 	  tmp/$*.sym > runtime/$*.h
 	acme -f cbm -l tmp/$*.staticsym -o tmp/$*.j \
 	  -Dcc64_generate_statics=1 \

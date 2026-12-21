@@ -14,8 +14,8 @@ then
 fi
 
 x64 \
-  -virtualdev \
-  +truedrive \
+  -virtualdev8 \
+  +drive8truedrive \
   -drive8type 1541 \
   -fs8 "${c64files}" \
   -chargen "${emulatordir}/c-chargen" \

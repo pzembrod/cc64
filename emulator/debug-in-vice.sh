@@ -18,8 +18,8 @@ then
 fi
 
 ${emulator} \
-  -virtualdev \
-  +truedrive \
+  -virtualdev8 \
+  +drive8truedrive \
   -drive8type 1541 \
   -fs8 "${basedir}/${cbmfiles}" \
   $autostart
